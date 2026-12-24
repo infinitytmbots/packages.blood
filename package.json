@@ -1,0 +1,11 @@
+{
+  "name": "packages.blood",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.js",
+    "sync": "node scripts/sync.js",
+    "test": "node --test"
+  }
+}

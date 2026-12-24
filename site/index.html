@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bloodpkgs.org: free subdomains for Blood packages</title>
+    <meta name="description" content="A free bloodpkgs.org subdomain for the docs of your Blood package. Add one line in a pull request.">
+    <meta name="theme-color" content="#090909">
+    <meta property="og:title" content="bloodpkgs.org: free subdomains for Blood packages">
+    <meta property="og:description" content="A free bloodpkgs.org subdomain for the docs of your Blood package. Add one line in a pull request.">
+    <meta property="og:url" content="https://bloodpkgs.org/">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://bloodpkgs.org/">
+    <link rel="icon" href="/favicon.svg">
+    <link rel="preload" href="/fonts/openmono-kinky-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <!-- Roughens the edges of the logo and the red labels, like ink. -->
+    <svg class="filters" aria-hidden="true">
+      <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="stamp" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol id="out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2.25 9.75 9.5 2.5M4.25 2.25h5.5v5.5"/>
+      </symbol>
+    </svg>
+
+    <header>
+      <h1>
+        <svg viewBox="7 2 18 26" aria-hidden="true"><path fill="currentColor" d="M16 2c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z"/></svg>
+        <span>bloodpkgs</span>
+      </h1>
+      <p>
+        a <mark>free subdomain</mark> for the docs of your <mark>Blood package</mark>.<br>
+        you host the docs. we point the name at them.
+      </p>
+      <p class="box url">https://<b>your-package</b>.bloodpkgs.org</p>
+      <p class="links">
+        <a href="https://github.com/infinitytmbots/packages.blood">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://blood-lang.org/">Blood <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <div>
+          <h2>1. Set the domain</h2>
+          <p>do this first, so nobody else can claim the name.</p>
+        </div>
+        <div>
+          <p>in your docs repository, open <b>Settings → Pages</b> and enter this under <b>Custom domain</b>.</p>
+          <p class="box">your-package.bloodpkgs.org</p>
+          <p>not on GitHub Pages? any host that takes a custom domain works.</p>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>2. Add one line</h2>
+          <p>your package's name, and where its docs are now.</p>
+        </div>
+        <div>
+          <p>edit <b>subdomains.json</b>. keep the names in alphabetical order.</p>
+          <pre class="box"><code>{
+  <i>"mongo": "infinitytmbots.github.io/mongo.blood",
+  "mqtt": "infinitytmbots.github.io/mqtt.blood",</i>
+  "your-package": "you.github.io/your-repository"
+}</code></pre>
+          <p class="links"><a href="https://github.com/infinitytmbots/packages.blood/edit/main/subdomains.json">edit the file <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>3. Open a pull request</h2>
+          <p>it needs a Blood package with docs people can read.</p>
+        </div>
+        <div>
+          <p>a check reads your line, and a person reads your docs. your subdomain is created when the pull request is <mark>merged</mark>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>run by the community, not by the Blood project.</p>
+    </footer>
+  </body>
+</html>
