@@ -45,16 +45,4 @@ npm test
 npm run sync -- --dry-run # Lists the DNS changes without making them
 ```
 
-## Set up
-
-Once, for whoever runs the domain:
-
-1. In Cloudflare, create an API token with the permission **Zone → DNS → Edit**, for the zone `bloodpkgs.org` only.
-2. In this repository's **Settings → Secrets and variables → Actions**, add the token as the secret `CLOUDFLARE_API_TOKEN`, and the zone ID from the domain's overview page as the variable `CLOUDFLARE_ZONE_ID`.
-3. In Cloudflare Pages, connect this repository. Leave the build command empty and set the output directory to `site`. Then add `bloodpkgs.org` as its custom domain.
-
-Don't verify `bloodpkgs.org` in GitHub's Pages settings while other people have packages here. GitHub would then [refuse the domain to every account but yours](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
-
-When you review a pull request, check that the docs are real, that the repository belongs to the person asking, and that its `github.io` address already redirects to the new subdomain.
-
 The page in [`site`](site) follows the look of [blood-lang.org](https://blood-lang.org/). Its fonts, OpenMono and Anton, are under the [SIL Open Font License](site/fonts).
