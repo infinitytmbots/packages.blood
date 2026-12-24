@@ -3,5 +3,6 @@
   "bson": "infinitytmbots.github.io/bson.blood",
   "discord": "infinitytmbots.github.io/discord.blood",
   "mongo": "infinitytmbots.github.io/mongo.blood",
-  "mqtt": "infinitytmbots.github.io/mqtt.blood"
+  "mqtt": "infinitytmbots.github.io/mqtt.blood",
+  "oxy": "mysbryce.github.io/oxy"
 }
