@@ -65,7 +65,7 @@ body {
   height: 0;
 }
 
-h1 {
+.logo {
   display: flex;
   gap: 9px;
   height: 48px;
@@ -75,8 +75,13 @@ h1 {
   filter: url(#ink);
 }
 
-h1 svg {
+.logo svg {
+  width: auto;
   height: 100%;
+}
+
+h1:not(.logo) {
+  font: 700 1.6em / 1.3 OpenMono, monospace;
 }
 
 h2 {
@@ -153,6 +158,11 @@ a svg {
 .box i {
   color: var(--muted);
   font-style: normal;
+}
+
+/* A bold start of a paragraph may be long, so it can wrap. */
+main p > b:first-child {
+  white-space: normal;
 }
 
 .url {

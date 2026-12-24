@@ -29,6 +29,8 @@ The name is your package's name in lowercase, with a hyphen for a dot or an unde
 
 To give a subdomain back, remove it from `subdomains.json` first. Remove the custom domain from your host once that is merged.
 
+A subdomain comes with a few [terms](https://bloodpkgs.org/terms).
+
 ## How it works
 
 - `check` runs on every pull request. It has no access to Cloudflare.
