@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>bloodpkgs.org: free subdomains for Blood packages</title>
-    <meta name="description" content="A free bloodpkgs.org subdomain for the docs of your Blood package. Add one line in a pull request.">
+    <title>bloodpkgs.org: free subdomains for Blood projects</title>
+    <meta name="description" content="A free bloodpkgs.org subdomain for your Blood package, tool, playground or tutorial. Add one line in a pull request.">
     <meta name="theme-color" content="#090909">
-    <meta property="og:title" content="bloodpkgs.org: free subdomains for Blood packages">
-    <meta property="og:description" content="A free bloodpkgs.org subdomain for the docs of your Blood package. Add one line in a pull request.">
+    <meta property="og:title" content="bloodpkgs.org: free subdomains for Blood projects">
+    <meta property="og:description" content="A free bloodpkgs.org subdomain for your Blood package, tool, playground or tutorial. Add one line in a pull request.">
     <meta property="og:url" content="https://bloodpkgs.org/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="bloodpkgs.org">
     <meta property="og:image" content="https://bloodpkgs.org/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="bloodpkgs: a free subdomain for the docs of your Blood package.">
+    <meta property="og:image:alt" content="bloodpkgs: a free subdomain for your Blood project.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://bloodpkgs.org/">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -48,10 +48,10 @@
         <span>bloodpkgs</span>
       </h1>
       <p>
-        a <mark>free subdomain</mark> for the docs of your <mark>Blood package</mark>.<br>
-        you host the docs. we point the name at them.
+        a <mark>free subdomain</mark> for your <mark>Blood project</mark>.<br>
+        you host the site. we point the name at it.
       </p>
-      <p class="box url">https://<b>your-package</b>.bloodpkgs.org</p>
+      <p class="box url">https://<b>your-project</b>.bloodpkgs.org</p>
       <p class="links">
         <a href="https://github.com/infinitytmbots/packages.blood">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
         <a href="https://blood-lang.org/">Blood <svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -65,8 +65,8 @@
           <p>do this first, so nobody else can claim the name.</p>
         </div>
         <div>
-          <p>in your docs repository, open <b>Settings → Pages</b> and enter this under <b>Custom domain</b>.</p>
-          <p class="box">your-package.bloodpkgs.org</p>
+          <p>in the repository of your site, open <b>Settings → Pages</b> and enter this under <b>Custom domain</b>.</p>
+          <p class="box">your-project.bloodpkgs.org</p>
           <p>not on GitHub Pages? any host that takes a custom domain works.</p>
         </div>
       </section>
@@ -74,14 +74,14 @@
       <section>
         <div>
           <h2>2. Add one line</h2>
-          <p>your package's name, and where its docs are now.</p>
+          <p>your project's name, and where its site is now.</p>
         </div>
         <div>
           <p>edit <b>subdomains.json</b>. keep the names in alphabetical order.</p>
           <pre class="box"><code>{
   <i>"mongo": "infinitytmbots.github.io/mongo.blood",
   "mqtt": "infinitytmbots.github.io/mqtt.blood",</i>
-  "your-package": "you.github.io/your-repository"
+  "your-project": "you.github.io/your-repository"
 }</code></pre>
           <p class="links"><a href="https://github.com/infinitytmbots/packages.blood/edit/main/subdomains.json">edit the file <svg aria-hidden="true"><use href="#out"/></svg></a></p>
         </div>
@@ -90,10 +90,12 @@
       <section>
         <div>
           <h2>3. Open a pull request</h2>
-          <p>it needs a Blood package with docs people can read.</p>
+          <p>the site must be for Blood developers, and ready to use.</p>
         </div>
         <div>
-          <p>a check reads your line, and a person reads your docs. your subdomain is created when the pull request is <mark>merged</mark>.</p>
+          <p><b>welcome:</b> packages, tools, frameworks, playgrounds, tutorials and community sites.</p>
+          <p><b>not a fit:</b> personal sites, and games or apps that just happen to be written in Blood.</p>
+          <p>a check reads your line, and a person looks at your site. your subdomain is created when the pull request is <mark>merged</mark>.</p>
         </div>
       </section>
     </main>

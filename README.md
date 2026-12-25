@@ -1,12 +1,20 @@
 # packages.blood
 
-Free `NAME.bloodpkgs.org` subdomains for the docs of [Blood](https://blood-lang.org/) packages, in the way of [js.org](https://js.org).
+Free `NAME.bloodpkgs.org` subdomains for [Blood](https://blood-lang.org/) projects, in the way of [js.org](https://js.org).
 
 [`subdomains.json`](subdomains.json) has every subdomain. When a pull request that changes it is merged, the DNS records follow.
 
-## Add your package
+## What fits
 
-**1. Set the custom domain where your docs are hosted.** Do this before the pull request. A subdomain that points at a host where nobody has claimed it can be claimed by anyone.
+The site must be **for** Blood developers. Being written in Blood is not enough.
+
+- **Welcome:** packages, tools, frameworks, playgrounds, tutorials and community sites.
+- **Not a fit:** personal sites, and games or apps that just happen to be written in Blood.
+- The site has to be ready to use. No empty pages, and no automatic redirects to another domain.
+
+## Add your project
+
+**1. Set the custom domain where your site is hosted.** Do this before the pull request. A subdomain that points at a host where nobody has claimed it can be claimed by anyone.
 
 On GitHub Pages, open your repository's **Settings → Pages** and enter `NAME.bloodpkgs.org` under **Custom domain**. Your `github.io` address now redirects to a page that doesn't exist yet. That is expected.
 
@@ -23,7 +31,7 @@ baseurl: ""
 "discord": "infinitytmbots.github.io/discord.blood",
 ```
 
-The name is your package's name in lowercase, with a hyphen for a dot or an underscore. The value is where your docs are now: `OWNER.github.io/REPOSITORY` for GitHub Pages, or only the host name for another host, such as `my-docs.pages.dev`.
+The name is your project's name in lowercase, with a hyphen for a dot or an underscore. The value is where your site is now: `OWNER.github.io/REPOSITORY` for GitHub Pages, or only the host name for another host, such as `my-site.pages.dev`.
 
 **3. After the merge, turn on HTTPS.** Under **Settings → Pages**, select **Enforce HTTPS**. GitHub can take up to a day to offer it.
 
@@ -34,7 +42,7 @@ A subdomain comes with a few [terms](https://bloodpkgs.org/terms).
 ## How it works
 
 - `check` runs on every pull request. It has no access to Cloudflare.
-- `sync` runs on every push to `main`. It creates, updates and deletes records until they match `subdomains.json`.
+- `sync` runs when a push to `main` changes `subdomains.json`. It creates, updates and deletes records until they match `subdomains.json`.
 - Every record it makes has the comment `Managed by packages.blood`. It never touches a record without that comment, and it stops if one is in the way.
 - DNS has no paths, so a record points at the host only. GitHub finds the repository by its custom domain.
 - Records are "DNS only" in Cloudflare. GitHub Pages can't get a certificate from behind the proxy.

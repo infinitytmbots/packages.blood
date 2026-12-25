@@ -2,6 +2,7 @@ name: sync
 on:
   push:
     branches: [main]
+    paths: [subdomains.json]
   workflow_dispatch: # Adds a "Run workflow" button under Actions.
 # One at a time, and never stopped halfway.
 concurrency:
