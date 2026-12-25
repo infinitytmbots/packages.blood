@@ -1,5 +1,6 @@
 {
   "amqp": "infinitytmbots.github.io/amqp.blood",
+  "blooddoc": "ahmedwael216.gitlab.io",
   "bson": "infinitytmbots.github.io/bson.blood",
   "discord": "infinitytmbots.github.io/discord.blood",
   "mongo": "infinitytmbots.github.io/mongo.blood",
