@@ -1,6 +1,7 @@
 {
   "amqp": "infinitytmbots.github.io/amqp.blood",
   "blooddoc": "ahmedwael216.gitlab.io",
+  "bloodhound": "tosage05.github.io/bloodhound",
   "bson": "infinitytmbots.github.io/bson.blood",
   "discord": "infinitytmbots.github.io/discord.blood",
   "discord-blood": "otal-labs.github.io/discord.blood",
@@ -8,5 +9,7 @@
   "mqtt": "infinitytmbots.github.io/mqtt.blood",
   "oath": "baronunread.github.io/blood-oath",
   "oxy": "mysbryce.github.io/oxy",
-  "python": "R1shy.github.io/python.blood"
+  "python": "R1shy.github.io/python.blood",
+  "splatter": "tosage05.github.io/splatter",
+  "spurt": "tosage05.github.io/spurt"
 }
