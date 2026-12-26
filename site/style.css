@@ -89,6 +89,11 @@ h2 {
   text-transform: uppercase;
 }
 
+h3 {
+  font: inherit;
+  color: #fff;
+}
+
 b {
   font-weight: 400;
   color: #fff;
@@ -205,6 +210,10 @@ section h2 + p {
 
 section > :last-child > * + * {
   margin-top: 1.2em;
+}
+
+section > :last-child > h3 + p {
+  margin-top: 0.3em;
 }
 
 footer {

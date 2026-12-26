@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>blood-audit: vulnerability checks for Blood language projects</title>
+    <meta name="description" content="A free GitHub Action and command that checks projects in the Blood programming language for known vulnerabilities and moved version tags.">
+    <meta name="theme-color" content="#090909">
+    <meta property="og:title" content="blood-audit: vulnerability checks for Blood language projects">
+    <meta property="og:description" content="A free GitHub Action and command that checks projects in the Blood programming language for known vulnerabilities and moved version tags.">
+    <meta property="og:url" content="https://bloodpkgs.org/audit">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="bloodpkgs.org">
+    <meta property="og:image" content="https://bloodpkgs.org/og-audit.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="blood-audit: checks your Blood project for known vulnerabilities.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://bloodpkgs.org/audit">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/openmono-kinky-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "blood-audit", "description": "Checks projects in the Blood programming language for known vulnerabilities and moved version tags.", "url": "https://bloodpkgs.org/audit", "codeRepository": "https://github.com/infinitytmbots/blood-audit", "license": "https://opensource.org/license/mit", "about": {"@type": "ComputerLanguage", "name": "Blood", "url": "https://blood-lang.org/"}}
+    </script>
+  </head>
+  <body>
+    <svg class="filters" aria-hidden="true">
+      <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.0325" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="stamp" x="-12%" y="-25%" width="124%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.085" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol id="out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2.25 9.75 9.5 2.5M4.25 2.25h5.5v5.5"/>
+      </symbol>
+    </svg>
+
+    <header>
+      <a class="logo" href="/">
+        <svg viewBox="7 2 18 26" aria-hidden="true"><path fill="currentColor" d="M16 2c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z"/></svg>
+        <span>bloodpkgs</span>
+      </a>
+      <h1>blood-audit</h1>
+      <p>
+        checks your Blood project for <mark>known vulnerabilities</mark>.<br>
+        free, for GitHub Actions and your terminal. like npm audit, for the Blood programming language.
+      </p>
+      <p class="links">
+        <a href="https://github.com/infinitytmbots/blood-audit">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/infinitytmbots/blood-audit/blob/main/advisories.json">the list <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <div>
+          <h2>What it finds</h2>
+          <p>it never builds or runs your project.</p>
+        </div>
+        <div>
+          <p><b>known vulnerabilities</b> in your Blood version and your packages.</p>
+          <p><b>moved tags.</b> a package's version is a Git tag, and its owner can point it at other code later. you hear about it if that happens to a version you use.</p>
+          <p><b>unlocked packages.</b> if one is missing from package.lock, nobody can tell which code you get.</p>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>Use it on GitHub</h2>
+          <p>on every pull request, and once a day, because new problems turn up in old code.</p>
+        </div>
+        <div>
+          <p>save this as <b>.github/workflows/audit.yml</b>.</p>
+          <pre class="box"><code>name: audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 6 * * *"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: infinitytmbots/blood-audit@v1</code></pre>
+          <p class="links"><a href="https://github.com/infinitytmbots/blood-audit#github-action">all options <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>Use it in your terminal</h2>
+          <p>you need Node.js 24 or newer.</p>
+        </div>
+        <div>
+          <p>run this in your project's folder.</p>
+          <pre class="box"><code>npx github:infinitytmbots/blood-audit</code></pre>
+          <p>for each problem, it names the version that fixes it, if there is one:</p>
+          <pre class="box"><code>HIGH  Blood 0.0.22: Building a cloned repo can
+run its author's code through an `@rpath` linker file
+  <i>Update to 0.0.23.</i></code></pre>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>What a pass means</h2>
+          <p>no known problems. not "safe".</p>
+        </div>
+        <div>
+          <p>nobody may have found or reported a problem yet. if something can't be checked, the audit fails and says why.</p>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <h2>The list</h2>
+          <p>open, and in the <a href="https://ossf.github.io/osv-schema/">OSV format</a>, so other tools can use it.</p>
+        </div>
+        <div>
+          <p>every hour, a job adds the <a href="https://github.com/anomalyco/blood/security/advisories">advisories Blood publishes</a>. for other packages, open a pull request.</p>
+          <p><b>found a new problem?</b> tell the package's author in private first. add it to the list once it is fixed or public.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>run by the community, not by the Blood project. <a href="/">back to bloodpkgs.org</a></p>
+    </footer>
+  </body>
+</html>

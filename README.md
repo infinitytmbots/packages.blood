@@ -1,6 +1,6 @@
 # packages.blood
 
-Free `NAME.bloodpkgs.org` subdomains for [Blood](https://blood-lang.org/) projects, in the way of [js.org](https://js.org).
+Free `NAME.bloodpkgs.org` subdomains for projects for the [Blood](https://blood-lang.org/) programming language, in the way of [js.org](https://js.org).
 
 [`subdomains.json`](subdomains.json) has every subdomain. When a pull request that changes it is merged, the DNS records follow.
 
@@ -38,6 +38,10 @@ The name is your project's name in lowercase, with a hyphen for a dot or an unde
 To give a subdomain back, remove it from `subdomains.json` first. Remove the custom domain from your host once that is merged.
 
 A subdomain comes with a few [terms](https://bloodpkgs.org/terms).
+
+## Check your project for vulnerabilities
+
+[blood-audit](https://bloodpkgs.org/audit) is a free GitHub Action and command. It checks your Blood version and packages against published security advisories.
 
 ## How it works
 
